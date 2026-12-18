@@ -1,0 +1,26 @@
+// Variáveis que vêm antes do Boost.
+// $fflch-cor, $fflch-escura, $fflch-fundo e $fflch-destaque já vieram da paleta (lib.php).
+
+// Tons neutros do portal de docentes.
+$fflch-tinta: #24272b;
+$fflch-suave: #5f6368;
+$fflch-linha: #e4e2dd;
+
+// Bootstrap.
+$primary: $fflch-cor;
+$body-color: $fflch-tinta;
+// Fundo branco como no portal de docentes (o Moodle 5.3 usa cinza claro).
+$body-bg: #fff;
+
+// Barra superior um pouco mais alta que a do Boost (60px), para caber o logo.
+$navbar-height: 64px;
+
+// Tokens do design system do Moodle (navegação em pílulas, botões, links).
+$mds-bg-interactive-primary-default: $fflch-cor;
+$mds-bg-interactive-primary-hover: $fflch-escura;
+$mds-bg-interactive-primary-active: $fflch-escura;
+$mds-bg-nav-pill-selected: $fflch-fundo;
+$mds-bg-nav-pill-hover: $fflch-fundo;
+
+// Tela de login.
+$login-layout-left-bg: $fflch-cor;

@@ -1,0 +1,388 @@
+// Identidade FFLCH por cima do Boost.
+// Segue a skin fflch do laravel-usp-theme com o acabamento do portal de docentes:
+// base clara e neutra, a cor da paleta só nos detalhes, logos pintados com ela.
+
+:root {
+    --fflch-cor: #{$fflch-cor};
+    --fflch-escura: #{$fflch-escura};
+    --fflch-fundo: #{$fflch-fundo};
+    --fflch-destaque: #{$fflch-destaque};
+    --fflch-tinta: #{$fflch-tinta};
+    --fflch-suave: #{$fflch-suave};
+    --fflch-linha: #{$fflch-linha};
+    --fflch-realce: #{$fflch-cor};     // títulos e links na cor da paleta
+    --fflch-logo: #{$fflch-cor};       // cor com que os logos são pintados
+}
+
+[data-bs-theme="dark"] {
+    --fflch-fundo: #{mix($fflch-cor, $gray-900, 30%)};
+    --fflch-tinta: var(--#{$prefix}body-color);
+    --fflch-suave: var(--#{$prefix}secondary-color);
+    --fflch-linha: var(--#{$prefix}border-color);
+    --fflch-realce: #{mix($fflch-cor, $white, 25%)};
+    --fflch-logo: #{$white};
+}
+
+// Logos: a imagem sai da área visível e vira o molde (mask) de um fundo com a cor da paleta.
+@mixin fflch-logo($pix) {
+    object-position: -100vw 0;
+    background: var(--fflch-logo);
+    -webkit-mask: url([[pix:theme_fflchmoodletheme|#{$pix}]]) center / contain no-repeat;
+    mask: url([[pix:theme_fflchmoodletheme|#{$pix}]]) center / contain no-repeat;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+// ---------- Barra superior ----------
+.navbar.fixed-top.fflch-navbar {
+    border-bottom-color: var(--fflch-linha);
+
+    .fflch-marca {
+        gap: .85rem;
+        color: var(--fflch-realce);
+    }
+    .fflch-marca-logo {
+        @include fflch-logo('logo_fflch');
+        display: block;
+        height: 40px;
+        width: auto;
+    }
+    .fflch-marca-nome {
+        padding-left: .85rem;
+        border-left: 1px solid var(--fflch-linha);
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -.01em;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+    .fflch-marca:hover .fflch-marca-nome,
+    .fflch-marca:focus .fflch-marca-nome {
+        color: var(--fflch-escura);
+        text-decoration: none;
+    }
+
+    @include media-breakpoint-down(lg) {
+        .fflch-marca-logo {
+            height: 32px;
+        }
+    }
+}
+
+// Navegação principal e secundária: item atual em negrito, na cor da paleta, com o ponto de destaque.
+.mds-nav-pill--selected,
+.mds-nav-pill--selected:visited {
+    color: var(--fflch-realce);
+    font-weight: 600;
+
+    .mds-nav-pill__label {
+        font-weight: 600;
+    }
+}
+.mds-nav-pill__indicator {
+    width: 6px;
+    height: 6px;
+    background-color: var(--fflch-destaque);
+}
+.mds-nav-pill:hover:not(.mds-nav-pill--selected) {
+    color: var(--fflch-realce);
+}
+
+// ---------- Cabeçalho com os logos ----------
+.fflch-cabecalho {
+    display: flex;
+    align-items: center;
+    padding: .5rem 0 1.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--fflch-linha);
+
+    a {
+        text-decoration: none;
+    }
+    .fflch-cabecalho-logo img {
+        @include fflch-logo('logo_fflch');
+        display: block;
+        height: 52px;
+        width: auto;
+    }
+    .fflch-cabecalho-texto {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-left: 1.25rem;
+        padding: .15rem 0 .15rem 1.25rem;
+        border-left: 1px solid var(--fflch-linha);
+    }
+    .fflch-cabecalho-slogan {
+        font-size: .72rem;
+        line-height: 1.3;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--fflch-suave);
+        margin-bottom: .2rem;
+    }
+    .fflch-cabecalho-nome {
+        font-size: unquote("clamp(1.3rem, .95rem + 1.2vw, 1.9rem)");
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: -.015em;
+        overflow-wrap: anywhere;
+
+        a {
+            color: var(--fflch-realce);
+        }
+        a:hover,
+        a:focus {
+            color: var(--fflch-escura);
+        }
+    }
+    .fflch-cabecalho-usp {
+        flex: 0 0 auto;
+        margin-left: 1.5rem;
+        opacity: .9;
+        transition: opacity .15s ease;
+
+        &:hover {
+            opacity: 1;
+        }
+        img {
+            @include fflch-logo('usp');
+            display: block;
+            height: 34px;
+            width: auto;
+        }
+    }
+
+    @include media-breakpoint-down(md) {
+        padding-bottom: 1rem;
+
+        .fflch-cabecalho-logo img {
+            height: 38px;
+        }
+        .fflch-cabecalho-texto {
+            margin-left: .85rem;
+            padding-left: .85rem;
+        }
+        .fflch-cabecalho-slogan {
+            font-size: .62rem;
+            letter-spacing: .05em;
+        }
+        .fflch-cabecalho-nome {
+            font-size: 1.15rem;
+            line-height: 1.2;
+        }
+        .fflch-cabecalho-usp {
+            display: none;
+        }
+    }
+}
+
+// ---------- Cabeçalho da página: o bloco de abertura do portal de docentes ----------
+#page-header:has(.page-header-headings h1) {
+    background: var(--fflch-fundo);
+    border-radius: 1rem;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.75rem;
+
+    .page-header-headings h1 {
+        color: var(--fflch-realce);
+        font-weight: 700;
+        letter-spacing: -.02em;
+    }
+    .breadcrumb {
+        background: transparent;
+    }
+    .page-header-headings {
+        background-color: transparent;
+    }
+
+    @include media-breakpoint-down(md) {
+        padding: 1.1rem 1.25rem;
+    }
+}
+
+// Títulos de seção na cor da paleta.
+#region-main {
+    h2.sectionname,
+    .sectionname,
+    .course-section-header h3 {
+        color: var(--fflch-realce);
+    }
+}
+
+// ---------- Cartões (cursos, blocos) ----------
+.card {
+    --#{$prefix}card-border-color: var(--fflch-linha);
+    border-radius: .8rem;
+}
+.dashboard-card,
+.course-card,
+.coursebox {
+    transition: border-color .15s ease, background-color .15s ease;
+
+    &:hover,
+    &:focus-within {
+        border-color: var(--fflch-cor);
+    }
+}
+.dashboard-card .coursename,
+.coursebox .coursename a {
+    color: var(--fflch-realce);
+    font-weight: 600;
+}
+
+// Iniciais do usuário em círculo da cor da paleta, como no laravel-usp-theme.
+.userinitials {
+    background-color: var(--fflch-cor);
+    color: $white;
+    font-weight: 700;
+}
+
+// Campos e botões.
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--fflch-cor);
+    box-shadow: 0 0 0 .2rem rgba($fflch-cor, .15);
+}
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--fflch-cor);
+}
+.btn-primary:focus-visible,
+.btn-outline-primary:focus-visible {
+    box-shadow: 0 0 0 3px var(--fflch-destaque);
+}
+
+// ---------- Rodapé ----------
+.fflch-rodape {
+    margin-top: 3rem;
+    padding: 1.75rem 1.5rem;
+    background: var(--fflch-fundo);
+    border-top: 1px solid var(--fflch-linha);
+    color: var(--fflch-suave);
+    font-size: .8125rem;
+
+    .fflch-rodape-dentro {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem 2rem;
+    }
+    .fflch-rodape-titulo {
+        color: var(--fflch-tinta);
+        font-size: .9375rem;
+        font-weight: 600;
+        margin-bottom: .15rem;
+    }
+    a {
+        color: var(--fflch-tinta);
+        text-decoration: none;
+        border-bottom: 1px solid var(--fflch-suave);
+        transition: border-color .15s ease;
+
+        &:hover,
+        &:focus {
+            border-bottom-color: var(--fflch-destaque);
+        }
+    }
+}
+// No login o rodapé fica fora do #page e não precisa da margem.
+.pagelayout-login .fflch-rodape {
+    margin-top: 0;
+}
+
+// ---------- Login ----------
+// O Boost põe uma foto genérica (e o aviso "imagem gerada por IA") no painel esquerdo, por um SCSS
+// que vem depois deste: o "html" a mais ganha dele. Uma imagem enviada em "Imagem de fundo do login"
+// nas configurações do Boost não vale aqui; para trocar o fundo, use o SCSS extra do tema.
+html body.pagelayout-login #page .login-layout-left {
+    background-color: $fflch-cor;
+    background-image:
+        radial-gradient(60rem 40rem at 110% 110%, rgba($fflch-destaque, .14) 0%, transparent 60%),
+        radial-gradient(120% 90% at 0% 0%, $fflch-cor 0%, $fflch-escura 100%);
+    color: $white;
+
+    &::after {
+        content: none;
+    }
+}
+.pagelayout-login {
+    .fflch-login {
+        --fflch-logo: #{$white};
+        max-width: 30rem;
+        text-align: left;
+        color: $white;
+        background: transparent;
+        padding: 0;
+
+        a {
+            color: $white;
+        }
+    }
+    .fflch-login-logos {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+
+        img {
+            display: block;
+            width: auto;
+        }
+    }
+    .fflch-login-logo-fflch {
+        @include fflch-logo('logo_fflch');
+        height: 60px;
+    }
+    .fflch-login-logo-usp {
+        @include fflch-logo('usp');
+        height: 36px;
+        padding-left: 1.5rem;
+        border-left: 1px solid rgba($white, .3);
+        box-sizing: content-box;
+        background-clip: content-box;
+        -webkit-mask-origin: content-box;
+        mask-origin: content-box;
+    }
+    .fflch-login-slogan {
+        font-size: .78rem;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: rgba($white, .75);
+        margin-bottom: .4rem;
+    }
+    .fflch-login-nome {
+        font-size: 2.25rem;
+        font-weight: 700;
+        letter-spacing: -.02em;
+        line-height: 1.15;
+        margin-bottom: 1.25rem;
+
+        &::after {
+            content: "";
+            display: block;
+            width: 3.5rem;
+            height: 4px;
+            margin-top: 1.1rem;
+            border-radius: 2px;
+            background: var(--fflch-destaque);
+        }
+    }
+    .fflch-login-texto {
+        font-size: 1.05rem;
+        line-height: 1.55;
+        color: rgba($white, .88);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fflch-cabecalho *,
+    .fflch-rodape *,
+    .dashboard-card,
+    .course-card,
+    .coursebox {
+        transition: none !important;
+    }
+}

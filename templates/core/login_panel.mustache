@@ -1,0 +1,45 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template core/login_panel
+
+    Painel esquerdo da tela de login, com a identidade da FFLCH.
+
+    Substitui o core/login_panel do Boost. Se o site tiver instruções de login
+    configuradas (auth_instructions), elas aparecem no lugar do texto padrão.
+
+    Example context (json):
+    {
+        "leftinstructions": "<p>Entre com a Senha Única USP.</p>"
+    }
+}}
+<div class="login-layout-left-content fflch-login">
+    <div class="fflch-login-logos">
+        <img class="fflch-login-logo-fflch" src="{{ output.fflch_logo_fflch }}" alt="FFLCH - Faculdade de Filosofia, Letras e Ciências Humanas" width="163" height="52">
+        <img class="fflch-login-logo-usp" src="{{ output.fflch_logo_usp }}" alt="Universidade de São Paulo" width="84" height="34">
+    </div>
+    <div class="fflch-login-slogan">{{ output.fflch_slogan }}</div>
+    <h1 class="fflch-login-nome">{{ output.fflch_nome }}</h1>
+    <div class="fflch-login-texto">
+        {{^leftinstructions}}
+            <p>{{#str}}logindescricao, theme_fflchmoodletheme{{/str}}</p>
+        {{/leftinstructions}}
+        {{#leftinstructions}}
+            {{{leftinstructions}}}
+        {{/leftinstructions}}
+    </div>
+</div>

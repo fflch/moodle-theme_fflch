@@ -1,0 +1,21 @@
+{
+    "name": "fflch/moodle-theme_fflchmoodletheme",
+    "description": "Tema Moodle com a identidade visual da FFLCH-USP, filho do Boost, no visual do portal de docentes e da skin fflch do laravel-usp-theme.",
+    "type": "moodle-theme",
+    "license": "GPL-3.0-or-later",
+    "keywords": ["moodle", "theme", "fflch", "usp"],
+    "homepage": "https://github.com/fflch/fflchmoodletheme",
+    "authors": [
+        {
+            "name": "FFLCH STI",
+            "homepage": "https://sti.fflch.usp.br"
+        }
+    ],
+    "require": {
+        "moodle/composer-installer": "*",
+        "moodle/moodle": "^5.3"
+    },
+    "extra": {
+        "installer-name": "fflchmoodletheme"
+    }
+}
