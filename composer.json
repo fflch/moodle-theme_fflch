@@ -3,9 +3,18 @@
     "description": "Tema Moodle com a identidade visual da FFLCH-USP, filho do Boost, no visual do portal de docentes e da skin fflch do laravel-usp-theme.",
     "type": "moodle-theme",
     "license": "GPL-3.0-or-later",
-    "keywords": ["moodle", "theme", "fflch", "usp"],
+    "keywords": [
+        "moodle",
+        "theme",
+        "fflch",
+        "usp"
+    ],
     "homepage": "https://github.com/fflch/moodle-theme_fflch",
     "authors": [
+        {
+            "name": "Thiago Gomes Verissimo",
+            "email": "verissimotgv@gmail.com"
+        },
         {
             "name": "FFLCH STI",
             "homepage": "https://sti.fflch.usp.br"
