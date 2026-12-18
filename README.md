@@ -11,9 +11,9 @@ Requer Moodle 5.3 (pasta `public/`).
 
 No `composer.json` do projeto Moodle:
 
-    composer require fflch/moodle-theme_fflchmoodletheme
+    composer require fflch/moodle-theme_fflch
 
-O `moodle/composer-installer` coloca o tema em `moodle/public/theme/fflchmoodletheme`.
+O `moodle/composer-installer` coloca o tema em `moodle/public/theme/fflch`.
 Depois: `php admin/cli/upgrade.php` e escolha o tema em Administração > Aparência > Temas.
 
 ## Desenvolvimento
@@ -23,7 +23,7 @@ Clone ao lado do projeto Moodle e monte com Docker (já está no `docker-compose
 
     volumes:
       - ./:/var/www/html
-      - ../fflchmoodletheme:/var/www/html/moodle/public/theme/fflchmoodletheme
+      - ../moodle-theme_fflch:/var/www/html/moodle/public/theme/fflch
 
 Depois de mudar SCSS ou templates: `php admin/cli/purge_caches.php` (ou ligue o "modo designer de temas").
 

@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace theme_fflchmoodletheme\output;
+namespace theme_fflch\output;
 
 /**
  * Renderer do tema: dados da identidade FFLCH para os templates e o cabeçalho com os logos.
  *
  * Os métodos sem parâmetros podem ser usados nos templates como {{output.fflch_...}}.
  *
- * @package    theme_fflchmoodletheme
+ * @package    theme_fflch
  * @copyright  2026 FFLCH STI
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -44,11 +44,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return string HTML, vazio se a página não deve mostrá-lo
      */
     public function fflch_cabecalho(): string {
-        $modo = get_config('theme_fflchmoodletheme', 'cabecalho') ?: 'inicio';
+        $modo = get_config('theme_fflch', 'cabecalho') ?: 'inicio';
         if ($modo === 'nenhuma' || ($modo === 'inicio' && !in_array($this->page->pagelayout, self::LAYOUTS_INICIO))) {
             return '';
         }
-        return $this->render_from_template('theme_fflchmoodletheme/cabecalho', $this->fflch_contexto());
+        return $this->render_from_template('theme_fflch/cabecalho', $this->fflch_contexto());
     }
 
     /**
@@ -73,8 +73,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return string
      */
     public function fflch_slogan(): string {
-        $slogan = trim((string) get_config('theme_fflchmoodletheme', 'slogan'));
-        return $slogan !== '' ? format_string($slogan) : get_string('sloganpadrao', 'theme_fflchmoodletheme');
+        $slogan = trim((string) get_config('theme_fflch', 'slogan'));
+        return $slogan !== '' ? format_string($slogan) : get_string('sloganpadrao', 'theme_fflch');
     }
 
     /**
@@ -84,7 +84,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
      */
     public function fflch_nome(): string {
         global $SITE;
-        $nome = trim((string) get_config('theme_fflchmoodletheme', 'nome'));
+        $nome = trim((string) get_config('theme_fflch', 'nome'));
         if ($nome === '') {
             $nome = $SITE->fullname;
         }
@@ -97,7 +97,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return string
      */
     public function fflch_logo_fflch(): string {
-        return $this->image_url('logo_fflch', 'theme_fflchmoodletheme')->out(false);
+        return $this->image_url('logo_fflch', 'theme_fflch')->out(false);
     }
 
     /**
@@ -106,7 +106,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return string
      */
     public function fflch_logo_usp(): string {
-        return $this->image_url('usp', 'theme_fflchmoodletheme')->out(false);
+        return $this->image_url('usp', 'theme_fflch')->out(false);
     }
 
     /**

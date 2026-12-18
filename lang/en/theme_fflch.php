@@ -17,7 +17,7 @@
 /**
  * Strings do tema.
  *
- * @package    theme_fflchmoodletheme
+ * @package    theme_fflch
  * @copyright  2026 FFLCH STI
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

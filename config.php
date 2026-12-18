@@ -19,7 +19,7 @@
  *
  * Herda tudo do Boost (layouts, JS, ícones) e troca só o SCSS e alguns templates.
  *
- * @package    theme_fflchmoodletheme
+ * @package    theme_fflch
  * @copyright  2026 FFLCH STI
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,17 +28,17 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/lib.php');
 
-$THEME->name = 'fflchmoodletheme';
+$THEME->name = 'fflch';
 $THEME->parents = ['boost'];
 $THEME->sheets = [];
 $THEME->editor_sheets = [];
 $THEME->usefallback = true;
 $THEME->scss = function($theme) {
-    return theme_fflchmoodletheme_get_main_scss_content($theme);
+    return theme_fflch_get_main_scss_content($theme);
 };
-$THEME->prescsscallback = 'theme_fflchmoodletheme_get_pre_scss';
-$THEME->extrascsscallback = 'theme_fflchmoodletheme_get_extra_scss';
-$THEME->precompiledcsscallback = 'theme_fflchmoodletheme_get_precompiled_css';
+$THEME->prescsscallback = 'theme_fflch_get_pre_scss';
+$THEME->extrascsscallback = 'theme_fflch_get_extra_scss';
+$THEME->precompiledcsscallback = 'theme_fflch_get_precompiled_css';
 
 // O mesmo que o Boost: estes valores não são herdados do tema pai.
 $THEME->enable_dock = false;

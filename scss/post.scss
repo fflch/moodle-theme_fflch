@@ -27,8 +27,8 @@
 @mixin fflch-logo($pix) {
     object-position: -100vw 0;
     background: var(--fflch-logo);
-    -webkit-mask: url([[pix:theme_fflchmoodletheme|#{$pix}]]) center / contain no-repeat;
-    mask: url([[pix:theme_fflchmoodletheme|#{$pix}]]) center / contain no-repeat;
+    -webkit-mask: url([[pix:theme_fflch|#{$pix}]]) center / contain no-repeat;
+    mask: url([[pix:theme_fflch|#{$pix}]]) center / contain no-repeat;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
 }

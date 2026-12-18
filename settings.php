@@ -17,7 +17,7 @@
 /**
  * Configurações do tema.
  *
- * @package    theme_fflchmoodletheme
+ * @package    theme_fflch
  * @copyright  2026 FFLCH STI
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
-    $settings = new admin_settingpage('themesettingfflchmoodletheme', get_string('configtitle', 'theme_fflchmoodletheme'));
-    $c = 'theme_fflchmoodletheme';
+    $settings = new admin_settingpage('themesettingfflch', get_string('configtitle', 'theme_fflch'));
+    $c = 'theme_fflch';
 
     $setting = new admin_setting_configselect("$c/paleta", get_string('paleta', $c), get_string('paleta_desc', $c),
-        \theme_fflchmoodletheme\paleta::PADRAO, \theme_fflchmoodletheme\paleta::opcoes());
+        \theme_fflch\paleta::PADRAO, \theme_fflch\paleta::opcoes());
     $setting->set_updatedcallback('theme_reset_all_caches');
     $settings->add($setting);
 

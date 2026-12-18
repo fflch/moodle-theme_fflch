@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace theme_fflchmoodletheme\privacy;
+namespace theme_fflch\privacy;
 
 /**
  * O tema não guarda dados pessoais.
  *
- * @package    theme_fflchmoodletheme
+ * @package    theme_fflch
  * @copyright  2026 FFLCH STI
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

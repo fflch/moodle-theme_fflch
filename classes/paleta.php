@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace theme_fflchmoodletheme;
+namespace theme_fflch;
 
 /**
  * Paletas de cores, as mesmas do portal de docentes (App\Support\Paleta).
@@ -22,7 +22,7 @@ namespace theme_fflchmoodletheme;
  * "cor" e "escura" precisam contrastar com branco, com "fundo" e com "destaque".
  * Os logos são pintados com "cor" (máscara CSS), então valem para qualquer paleta.
  *
- * @package    theme_fflchmoodletheme
+ * @package    theme_fflch
  * @copyright  2026 FFLCH STI
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -65,7 +65,7 @@ class paleta {
      * @return array com as chaves cor, escura, fundo e destaque
      */
     public static function atual(?\theme_config $theme = null): array {
-        $escolhida = $theme->settings->paleta ?? get_config('theme_fflchmoodletheme', 'paleta');
+        $escolhida = $theme->settings->paleta ?? get_config('theme_fflch', 'paleta');
         return self::TODAS[$escolhida] ?? self::TODAS[self::PADRAO];
     }
 

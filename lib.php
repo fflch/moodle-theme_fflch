@@ -17,7 +17,7 @@
 /**
  * Funções do tema: montam o SCSS a partir do Boost.
  *
- * @package    theme_fflchmoodletheme
+ * @package    theme_fflch
  * @copyright  2026 FFLCH STI
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,7 +28,7 @@
  * @param theme_config $theme
  * @return string
  */
-function theme_fflchmoodletheme_get_main_scss_content($theme) {
+function theme_fflch_get_main_scss_content($theme) {
     global $CFG;
 
     $scss = file_get_contents($CFG->dirroot . '/theme/boost/scss/preset/default.scss');
@@ -43,8 +43,8 @@ function theme_fflchmoodletheme_get_main_scss_content($theme) {
  * @param theme_config $theme
  * @return string
  */
-function theme_fflchmoodletheme_get_pre_scss($theme) {
-    $cores = \theme_fflchmoodletheme\paleta::atual($theme);
+function theme_fflch_get_pre_scss($theme) {
+    $cores = \theme_fflch\paleta::atual($theme);
 
     $scss = '';
     foreach ($cores as $nome => $valor) {
@@ -67,7 +67,7 @@ function theme_fflchmoodletheme_get_pre_scss($theme) {
  * @param theme_config $theme
  * @return string
  */
-function theme_fflchmoodletheme_get_extra_scss($theme) {
+function theme_fflch_get_extra_scss($theme) {
     return !empty($theme->settings->scss) ? $theme->settings->scss : '';
 }
 
@@ -76,7 +76,7 @@ function theme_fflchmoodletheme_get_extra_scss($theme) {
  *
  * @return string
  */
-function theme_fflchmoodletheme_get_precompiled_css() {
+function theme_fflch_get_precompiled_css() {
     global $CFG;
     return file_get_contents($CFG->dirroot . '/theme/boost/style/moodle.css');
 }
