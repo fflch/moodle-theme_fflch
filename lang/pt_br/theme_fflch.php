@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['cabecalho'] = 'Cabeçalho com logos';
-$string['cabecalho_desc'] = 'Onde mostrar o cabeçalho com os logos da FFLCH e da USP, acima do título da página.';
+$string['cabecalho'] = 'Cabeçalho institucional';
+$string['cabecalho_desc'] = 'Onde mostrar o cabeçalho com o nome do site e o logo da USP, acima do título da página.';
 $string['cabecalho_inicio'] = 'Página inicial, painel e meus cursos';
 $string['cabecalho_nenhuma'] = 'Nenhuma';
 $string['cabecalho_todas'] = 'Todas as páginas';

@@ -17,22 +17,18 @@
 {{!
     @template theme_fflch/cabecalho
 
-    Cabeçalho com os logos da FFLCH e da USP, slogan e nome do site,
-    como na skin fflch do laravel-usp-theme e no portal de docentes.
+    Cabeçalho com slogan, nome do site e logo da USP. O logo da FFLCH fica
+    só na barra superior, que é fixa, para não aparecer repetido.
 
     Example context (json):
     {
         "homeurl": "https://moodle.fflch.usp.br/",
         "slogan": "Faculdade de Filosofia, Letras e Ciências Humanas",
         "nome": "Moodle FFLCH",
-        "logofflch": "logo_fflch.png",
         "logousp": "usp.png"
     }
 }}
 <div class="fflch-cabecalho d-print-block">
-    <a class="fflch-cabecalho-logo" href="{{{homeurl}}}" title="{{#str}}home{{/str}}">
-        <img src="{{logofflch}}" alt="FFLCH - Faculdade de Filosofia, Letras e Ciências Humanas" width="163" height="52">
-    </a>
     <div class="fflch-cabecalho-texto">
         <div class="fflch-cabecalho-slogan">{{slogan}}</div>
         <div class="fflch-cabecalho-nome"><a href="{{{homeurl}}}">{{nome}}</a></div>

@@ -33,7 +33,7 @@ Administração > Aparência > Temas > FFLCH:
 
 - **Paleta**: as mesmas 24 do portal de docentes (`classes/paleta.php`). Os logos acompanham a cor.
 - **Nome no cabeçalho** e **Slogan**: vazios, usam o nome completo do site e "Faculdade de Filosofia, Letras e Ciências Humanas".
-- **Cabeçalho com logos**: só na página inicial, painel e meus cursos (padrão), em todas as páginas ou em nenhuma.
+- **Cabeçalho institucional** (slogan, nome do site e logo da USP; o da FFLCH fica na barra superior): só na página inicial, painel e meus cursos (padrão), em todas as páginas ou em nenhuma.
 - **SCSS inicial / SCSS extra**: ajustes sem mexer no código.
 
 Texto do painel esquerdo do login: o das "Instruções" de autenticação do site (`auth_instructions`), se houver.
@@ -43,11 +43,12 @@ Texto do painel esquerdo do login: o das "Instruções" de autenticação do sit
 | Arquivo | O quê |
 | --- | --- |
 | `scss/pre.scss` | Cor primária, fundo branco, barra de 64px, tokens do design system do Moodle |
-| `scss/post.scss` | Barra superior, cabeçalho com logos, bloco de abertura, cartões, rodapé, login |
-| `templates/cabecalho.mustache` | Cabeçalho com logos (inserido pelo `core_renderer::full_header()`) |
+| `scss/post.scss` | Barra superior, cabeçalho institucional, bloco de abertura, cartões, rodapé, login |
+| `templates/cabecalho.mustache` | Cabeçalho institucional (inserido pelo `core_renderer::full_header()`) |
 | `templates/theme_boost/navbar.mustache` | Cópia do Boost; troca só a marca |
 | `templates/theme_boost/footer.mustache` | Cópia do Boost; acrescenta a faixa do rodapé |
 | `templates/core/login_panel.mustache` | Painel esquerdo do login com logos e nome |
+| `pix/vao.jpg` | Foto do vão do prédio da FFLCH, fundo do painel esquerdo do login |
 
 Os dois templates copiados do Boost precisam ser comparados com os originais
 (`theme/boost/templates/`) ao atualizar o Moodle.

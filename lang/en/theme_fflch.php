@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['cabecalho'] = 'Header with logos';
-$string['cabecalho_desc'] = 'Where to show the header with the FFLCH and USP logos, above the page title.';
+$string['cabecalho'] = 'Institutional header';
+$string['cabecalho_desc'] = 'Where to show the header with the site name and the USP logo, above the page title.';
 $string['cabecalho_inicio'] = 'Site home, dashboard and my courses';
 $string['cabecalho_nenhuma'] = 'None';
 $string['cabecalho_todas'] = 'All pages';

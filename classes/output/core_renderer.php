@@ -39,7 +39,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
-     * Cabeçalho com logo da FFLCH, slogan, nome do site e logo da USP.
+     * Cabeçalho com slogan, nome do site e logo da USP.
      *
      * @return string HTML, vazio se a página não deve mostrá-lo
      */
@@ -62,7 +62,6 @@ class core_renderer extends \theme_boost\output\core_renderer {
             'homeurl' => $CFG->wwwroot . '/',
             'slogan' => $this->fflch_slogan(),
             'nome' => $this->fflch_nome(),
-            'logofflch' => $this->fflch_logo_fflch(),
             'logousp' => $this->fflch_logo_usp(),
         ];
     }

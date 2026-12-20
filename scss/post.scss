@@ -88,7 +88,7 @@
     color: var(--fflch-realce);
 }
 
-// ---------- Cabeçalho com os logos ----------
+// ---------- Cabeçalho: slogan, nome do site e logo da USP (o da FFLCH fica na barra superior) ----------
 .fflch-cabecalho {
     display: flex;
     align-items: center;
@@ -99,18 +99,9 @@
     a {
         text-decoration: none;
     }
-    .fflch-cabecalho-logo img {
-        @include fflch-logo('logo_fflch');
-        display: block;
-        height: 52px;
-        width: auto;
-    }
     .fflch-cabecalho-texto {
         flex: 1 1 auto;
         min-width: 0;
-        margin-left: 1.25rem;
-        padding: .15rem 0 .15rem 1.25rem;
-        border-left: 1px solid var(--fflch-linha);
     }
     .fflch-cabecalho-slogan {
         font-size: .72rem;
@@ -156,13 +147,6 @@
     @include media-breakpoint-down(md) {
         padding-bottom: 1rem;
 
-        .fflch-cabecalho-logo img {
-            height: 38px;
-        }
-        .fflch-cabecalho-texto {
-            margin-left: .85rem;
-            padding-left: .85rem;
-        }
         .fflch-cabecalho-slogan {
             font-size: .62rem;
             letter-spacing: .05em;
@@ -296,11 +280,17 @@ input[type="checkbox"] {
 // O Boost põe uma foto genérica (e o aviso "imagem gerada por IA") no painel esquerdo, por um SCSS
 // que vem depois deste: o "html" a mais ganha dele. Uma imagem enviada em "Imagem de fundo do login"
 // nas configurações do Boost não vale aqui; para trocar o fundo, use o SCSS extra do tema.
+// Fundo: foto do vão do prédio da FFLCH sob um véu da cor escura da paleta (legível sobre a rampa e
+// as vigas, e acompanha qualquer paleta), que se fecha embaixo.
 html body.pagelayout-login #page .login-layout-left {
-    background-color: $fflch-cor;
+    background-color: $fflch-escura;
     background-image:
-        radial-gradient(60rem 40rem at 110% 110%, rgba($fflch-destaque, .14) 0%, transparent 60%),
-        radial-gradient(120% 90% at 0% 0%, $fflch-cor 0%, $fflch-escura 100%);
+        linear-gradient(to top, rgba($fflch-escura, .9) 0%, rgba($fflch-escura, 0) 35%),
+        linear-gradient(rgba($fflch-escura, .78), rgba($fflch-escura, .78)),
+        url([[pix:theme_fflch|vao]]);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     color: $white;
 
     &::after {
@@ -315,6 +305,7 @@ html body.pagelayout-login #page .login-layout-left {
         color: $white;
         background: transparent;
         padding: 0;
+        text-shadow: 0 1px 12px rgba($black, .35);
 
         a {
             color: $white;
