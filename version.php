@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_fflch';
-$plugin->version   = 2026121900;
-$plugin->release   = '1.0.3';
+$plugin->version   = 2026121901;
+$plugin->release   = '1.0.4';
 $plugin->requires  = 2026100200; // Moodle 5.3.
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->dependencies = [
